@@ -1,4 +1,4 @@
-HAND LAB 2.3.0
+HAND LAB 2.3.1
 Chrome and Edge on PC | Unofficial local Talishar companion
 
 Open START-HERE.html for the illustrated guide. No build step or external
@@ -11,7 +11,7 @@ INSTALLATION
 Extract the ZIP to its own permanent folder. Disable the previous Hand Lab
 extension to avoid two copies processing the same game. In chrome://extensions
 or edge://extensions enable Developer mode, select Load unpacked and select
-the folder that contains manifest.json. Confirm version 2.3.0. Approve access
+the folder that contains manifest.json. Confirm version 2.3.1. Approve access
 to Talishar and FaBrary, then refresh your open Talishar tabs.
 
 A separate unpacked folder normally has its own local storage. To preserve
@@ -59,6 +59,8 @@ MY DECKS
   A deck added by play may reflect the latest submitted or post-board list.
 
 SURVIVAL AND COACHING
+Comparable blocks favor Battleworn. Dead Threads is reserved unless every
+other evaluated block risks lethal damage or projected end-step life loss.
 * Declare the proposed action first. The next pitch steps pay for that
   specific declaration. When Talishar asks for payment, the live coach
   shows available options for the current cost. Recorded play preserves

@@ -552,3 +552,18 @@ console.log('PASS  Talishar fields, face-down and chain exclusions, armor wear, 
  assert(Faces.pummel_red[0]&&Faces.pummel_red[1].includes('discard'))
  console.log('PASS  public reaction attribution, active on-hit, hidden cards and reference text')
 }
+{
+ const dt='dead_threads',bw='breaking_scales',bb='ironrot_helm'
+ const defend=(kit,hp=20,incoming=1,extra={})=>play(M.hero,board([],[],{gear:kit.map(id=>equipped(id)),hp,attack:{id:'snatch_red'},...extra}),{incoming})
+ for(const locked of [false,true]){
+   assert.deepEqual(defend([bb,'braveforge_bracers'],20,1,{locked}).lines[0].equipment,['braveforge_bracers'])
+   for(const kit of [[bb,bw],[bw,bb]])assert.deepEqual(defend(kit,20,1,{locked}).lines[0].equipment,[bw])
+   assert.deepEqual(defend([dt],20,1,{locked}).lines[0].equipment,[])
+   assert.deepEqual(defend([dt],1,1,{locked}).lines[0].equipment,[dt])
+   assert.deepEqual(defend([dt,bb],1,1,{locked}).lines[0].equipment,[bb])
+   assert.equal(defend([dt,bw],1,2,{locked}).lines[0].block,2)
+ }
+ assert(defend([dt],1,1,{hand:['wounding_blow_red']}).lines.every(l=>!l.equipment.includes(dt)))
+ assert(defend([dt],1,1).notes.some(x=>x.includes('Emergency')))
+ console.log('PASS  Battleworn priority, Dead Threads protection and emergency blocks')
+}

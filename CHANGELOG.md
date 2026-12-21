@@ -4,6 +4,7 @@ These summaries describe archived builds. The repository starts with the complet
 
 | Version | Highlights |
 | --- | --- |
+| 2.3.1 | Prefer comparable Battleworn blocks and reserve Dead Threads for survival. |
 | 2.3.0 | Two-player card gallery, visible reactions, on-hit indicators and links to recorded turns. |
 | 2.2.0 | Match inventory separated from future equipment and sideboard experiments. Recurring suggestions in My decks. |
 | 2.1.0 | Opposing hero guides, matchup plans and inventory comparisons. |

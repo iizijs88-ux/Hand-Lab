@@ -4,6 +4,14 @@
  const {defenseOptions,crown,noReaction,tags}=GearRules
  const {name}=Cards
  const remove=(a,i)=>a.filter((_,k)=>k!==i)
+ // Charge for losing the whole piece separately from losing one defense.
+ function investment(p){
+   const traits=tags(p.id)
+   const loss=p.broken&&!p.quell&&traits.includes('Blade Break')?
+     (traits.includes('Resource')?1.35:.35):0
+   return p.wear*.13+p.reserve+loss+(p.id===crown?.25:0)+(p.id==='carrion_husk'?.65:0)
+ }
+ const threads=l=>l.equipment.includes('dead_threads')
  function variants(b,get,inc){
    const pool=b.gear.map((slot,i)=>{
      const opts=defenseOptions(slot,get(slot.id),b).map(piece=>({...piece,i}))
@@ -78,10 +86,10 @@
      // available with current floating resources, with no projected attack.
      const safeBoard={...b,hand:[],ars:[],up:[],gear:b.gear.filter(s=>!tags(s.id).some(t=>t.startsWith('Quell ')))}
      const lines=variants(safeBoard,get,inc).list.map(v=>({block:Math.min(inc,v.value),atk:0,heal:0,left:[],r:v.r,
-       equipment:v.pieces.map(p=>p.id),steps:v.pieces.map(p=>({t:'Defend · '+p.name,d:p.n+' defense · '+p.note}))}))
-     lines.sort((a,b)=>b.block-a.block||a.steps.length-b.steps.length)
+       expense:v.pieces.reduce((n,p)=>n+investment(p),0),equipment:v.pieces.map(p=>p.id),steps:v.pieces.map(p=>({t:'Defend · '+p.name,d:p.n+' defense · '+p.note}))}))
+     lines.sort((a,b)=>b.block-a.block||a.expense-b.expense||a.steps.length-b.steps.length)
      const picked=lines.slice(0,4)
-     for(const other of [lines.find(l=>l.equipment.includes(crown)),lines.find(l=>!l.equipment.length)])if(other&&!picked.includes(other))picked.push(other)
+     for(const other of [lines.find(l=>!threads(l)),lines.find(l=>l.equipment.includes(crown)),lines.find(l=>!l.equipment.length)])if(other&&!picked.includes(other))picked.push(other)
      return {lines:picked,uncertain:true,armorOnly:true,notes:['Frozen or unreadable cards. Comparing available physical armor only. No hand, exchange or return attack was estimated.']}
    }
    const prep=variants(b,get,inc)
@@ -115,8 +123,10 @@
        if(threat&&!v.horizon&&hit!==lose)continue
        const swap=v.usesCrown?exchange(l,{...b,ars:v.ars},lose):null
        const stopped=l.block,save=stopped+b.hp>inc,first=attack.first
-       const spent=v.pieces.reduce((n,p)=>n+p.wear*.13+p.reserve+(p.id===crown?.25:0)+(p.id==='carrion_husk'?.65:0),0)
-       const waste=Math.max(0,v.value+prevention-inc)
+       const spent=v.pieces.reduce((n,p)=>n+investment(p),0)
+       // Excess Battleworn defense persists except for its single counter.
+       const retained=v.pieces.reduce((n,p)=>n+(tags(p.id).includes('Battleworn')?Math.max(0,p.n-1):0),0)
+       const waste=Math.max(0,v.value+prevention-inc-retained)
        const loss=lose?Math.max(0,v.ars.length-Number(!!swap?.card)):0
        const armor=v.pieces.filter(p=>!p.quell).map(p=>({t:'Defend · '+p.name,d:(p.n+Number(p.unity&&l.declared>0))+' defense'+
            (p.unity&&l.declared?' · Unity active':'')+(p.note?' · '+p.note:'')}))
@@ -160,7 +170,7 @@
       unique.add(key);return true
    })
    const picked=new Set([sorted[0]])
-   for(const test of [l=>l.equipment.includes(crown),l=>!l.equipment.length,l=>l.block===inc,l=>l.equipment.length]){
+   for(const test of [l=>!threads(l),l=>l.equipment.includes(crown),l=>!l.equipment.length,l=>l.block===inc,l=>l.equipment.length]){
       const other=sorted.find(test)
       if(other)picked.add(other)
    }
@@ -175,7 +185,7 @@
    if(attack.first)notes.push('Both players refill on turn zero. Return attacks use only visible cards and do not affect this ranking.')
    if(attack.unpreventable)notes.push('Damage prevention is disabled. Normal defense still counts.')
    if(lines.some(l=>l.equipment.includes(crown)))notes.push('Crown breaks at chain close. Its optional draw is unknown and receives no attack value.')
-   if(prep.list.length>1)notes.push('Survival takes priority. Ties favor preserving armor, especially overblocks. Check triggered abilities before committing.')
+   if(prep.list.length>1)notes.push('Survival takes priority. Similar blocks favor Battleworn over destroying Blade Break equipment. Check triggered abilities before committing.')
    if(prevention)notes.push('Includes current prevention. Timing and other choices can change how much is used.')
    if(limited)notes.push('Search limit reached. Other combinations may exist.')
    return {...reference,reason:undefined,uncertain:true,lines,limited,notes:notes.concat(reference.notes||[])}

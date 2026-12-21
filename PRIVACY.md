@@ -1,6 +1,6 @@
 # Hand Lab privacy policy
 
-Applies to version 2.3.0 distributed from this repository.
+Applies to version 2.3.1 distributed from this repository.
 
 ## What happens during use
 

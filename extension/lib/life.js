@@ -38,6 +38,15 @@
    })
    const safe=lines.filter(l=>l.status==='clear')
    if(safe.length){
+     // Only compare long-term value after immediate and end-step survival.
+     if(inc&&b.gear?.some(s=>s.id==='dead_threads'&&!s.broken)){
+       const keep=safe.filter(l=>!l.equipment?.includes('dead_threads'))
+       if(keep.length!==safe.length){
+         out.notes=[keep.length?'Keep Dead Threads for future resources when an ally enters your graveyard.':
+           'Emergency block with Dead Threads. No other evaluated line survived the projected damage and end-step life loss.',...(out.notes||[])]
+         if(keep.length)safe.splice(0,safe.length,...keep)
+       }
+     }
      out.lines=safe
      out.excluded=lines.length-safe.length
      return out

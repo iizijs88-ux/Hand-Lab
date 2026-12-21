@@ -665,7 +665,7 @@ function scenarios(a){
  if(page==='live')liveView();else {loadReport(game);displayReview()}
 }
 function settings(){
- modal('Settings & help','<p>Hand Lab 2.3.0 records Talishar in this browser profile. Reviews stay here. Your deck library starts empty. Link a deck in My decks or play normally. You choose every move.</p>'+
+ modal('Settings & help','<p>Hand Lab 2.3.1 records Talishar in this browser profile. Reviews stay here. Your deck library starts empty. Link a deck in My decks or play normally. You choose every move.</p>'+
   '<div class="setting row">'+status(paused?'Recording paused':'Recording enabled',!paused)+btn('pause',paused?'Resume':'Pause')+'</div>'+
   '<p>Pausing discards unfinished games. Reload Talishar after resuming.</p>'+
   '<div class="buttons">'+btn('gearGuide','Equipment guide','small')+'</div>'+
