@@ -1,0 +1,67 @@
+{
+  "manifest_version": 3,
+  "name": "Hand Lab \u2022 Talishar",
+  "short_name": "Hand Lab",
+  "version": "2.3.3",
+  "version_name": "2.3.3 (hero legality)",
+  "minimum_chrome_version": "111",
+  "description": "Local Talishar match reviews, deck overviews and practice coaching for any hero. Import your own FaBrary decks or Talishar favorites.",
+  "icons": {
+    "16": "icon16.png",
+    "32": "icon32.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "action": {
+    "default_title": "Open Hand Lab",
+    "default_icon": {
+      "16": "icon16.png",
+      "32": "icon32.png",
+      "48": "icon48.png"
+    }
+  },
+  "permissions": [
+    "storage"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://talishar.net/*",
+        "https://www.talishar.net/*"
+      ],
+      "js": [
+        "bridge.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "https://talishar.net/*",
+        "https://www.talishar.net/*"
+      ],
+      "js": [
+        "wire.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "https://fabrary.net/decks/*",
+        "https://www.fabrary.net/decks/*"
+      ],
+      "js": [
+        "fabrary.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; script-src 'self'; object-src 'none'; connect-src 'none'; img-src 'self' https://legendstory-production-s3-public.s3.amazonaws.com; base-uri 'none'; form-action 'none';"
+  }
+}
