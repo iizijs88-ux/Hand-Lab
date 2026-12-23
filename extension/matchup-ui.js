@@ -30,6 +30,6 @@
    update()
  }
      const pick=x=>'<div class="swapLine"><div class="eyebrow">'+esc(x.gear?x.zone:'Inventory · '+x.qty+' available')+'</div><b>'+esc((x.gear?'Try ':'Try 1 × ')+name(x.id,true))+'</b>'+
-       (x.out?'<div class="swapOut">'+esc((x.gear?'Compare with ':'Possible cut · 1 × ')+name(x.out,true))+'</div>':'')+'<p>'+esc(x.why)+'</p></div>'
+       (x.out?'<div class="swapOut">'+esc((x.gear?'Compare with ':'Possible cut · 1 × ')+name(x.out,true))+'</div>':'')+'<p>'+esc(x.why)+'</p>'+Gallery.reference(x.id)+Gallery.reference(x.out,true)+'</div>'
  globalThis.Scout={panel,show,pick}
 })()

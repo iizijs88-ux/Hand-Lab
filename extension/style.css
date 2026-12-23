@@ -330,3 +330,10 @@ dialog.cardReader{width:min(980px,95vw)}
 .reader{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:18px}
 .reader .rules{font-size:17px;line-height:1.55;white-space:pre-wrap;color:#f1f5ff}
 @media(max-width:680px){.reader{grid-template-columns:1fr}.reader img{max-height:54vh;object-fit:contain}}
+.swapLine{min-width:0;overflow-wrap:anywhere}
+.effect{background:#101622;border-left:3px solid #6ccfb8;border-radius:6px;padding:12px;margin:12px 0 6px;font-size:14px;line-height:1.55;color:#e3eaf7}
+.effect small{display:block;color:#a6bad2;margin-bottom:7px;line-height:1.45}
+.effect>div{white-space:pre-line}
+.swapLine details>summary{display:list-item;cursor:pointer;font-size:13px;font-weight:600;color:#87dfcb;padding:8px 0}
+.swapLine details>summary:after{display:none}
+.scan img{width:100%;max-width:460px;display:block;margin:auto;border-radius:10px}

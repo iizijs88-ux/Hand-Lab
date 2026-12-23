@@ -116,7 +116,7 @@ function trendPanel(d,logs){
  if(!items.length)return ''
  return '<h3>Recurring sideboard and equipment ideas</h3><div class="scoutGrid">'+items.map(x=>{
  const opponents=[...new Set(x.games.map(g=>hero(g.opp).split(',')[0]))]
- return '<div class="swapLine"><div class="eyebrow">'+esc(x.body||'Sideboard')+' · '+x.games.length+' of '+total+' games</div><b>'+esc(name(x.id,true))+'</b><p>Against '+esc(opponents.join(', '))+'</p>'+btn('match','Latest review','small','data-id="'+esc(x.games[0].key)+'"')+'</div>'
+ return '<div class="swapLine"><div class="eyebrow">'+esc(x.body||'Sideboard')+' · '+x.games.length+' of '+total+' games</div><b>'+esc(name(x.id,true))+ '</b>'+Gallery.reference(x.id)+'<p>Against '+esc(opponents.join(', '))+'</p>'+btn('match','Latest review','small','data-id="'+esc(x.games[0].key)+'"')+'</div>'
  }).join('')+'</div><p class="tiny">Counts show repeated suggestions across recent games with this deck ID, hero and format. Deck versions can vary. Frequency does not measure wins or prove an upgrade.</p>'
 }
 function tuningPanel(g){
@@ -125,7 +125,7 @@ function tuningPanel(g){
  const next=Rematch.ideas(g,d,r)
  const group=(title,items)=>items.length?'<h3>'+title+'</h3><div class="scoutGrid">'+items.map(p=>'<div class="swapLine"><div class="eyebrow">'+esc(p.body||'Sideboard')+' · Trial</div><b>'+esc((p.armor?'':'1 × ')+name(p.id,true))+'</b>'+
  (p.replace?'<div class="swapOut">Compare with '+esc(name(p.replace))+'</div>':p.compare?'<div class="swapOut">Compare one copy with '+esc(name(p.compare,true))+' at the same pitch</div>':'')+
- '<p>'+esc(p.reason)+' '+esc(p.test)+'</p></div>').join('')+'</div>':''
+ '<p>'+esc(p.reason)+' '+esc(p.test)+'</p>'+Gallery.reference(p.id)+Gallery.reference(p.replace||p.compare,true)+'</div>').join('')+'</div>':''
  return '<details class="tune" '+(tuningOpen?'open':'')+'><summary><span>'+icon('gear')+' Changes to test vs '+esc(hero(g.opp).split(',')[0])+'</span><small>'+esc([...plan.picks,...next].map(p=>name(p.id)).join('  ·  '))+'</small></summary>'+
  '<div class="bits">'+r.status.map(x=>pill(x)).join('')+'</div>'+
  '<h3>'+esc(plan.board)+'</h3><p>'+esc(plan.reply)+' '+esc(plan.trim)+'</p>'+

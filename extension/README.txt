@@ -1,4 +1,4 @@
-HAND LAB 2.3.1
+HAND LAB 2.3.2
 Chrome and Edge on PC | Unofficial local Talishar companion
 
 Open START-HERE.html for the illustrated guide. No build step or external
@@ -11,7 +11,7 @@ INSTALLATION
 Extract the ZIP to its own permanent folder. Disable the previous Hand Lab
 extension to avoid two copies processing the same game. In chrome://extensions
 or edge://extensions enable Developer mode, select Load unpacked and select
-the folder that contains manifest.json. Confirm version 2.3.1. Approve access
+the folder that contains manifest.json. Confirm version 2.3.2. Approve access
 to Talishar and FaBrary, then refresh your open Talishar tabs.
 
 A separate unpacked folder normally has its own local storage. To preserve
@@ -124,6 +124,9 @@ deck count and matchup before committing a change. Advice is local and
 does not use a live tournament database.
 
 MATCH REVIEW
+Changes to test includes bundled rules text when available. Choose Show card
+image to request a reference scan. Compare expands the outgoing card.
+The planner keeps Restless allies in hand for discard effects.
 Open Card gallery to see distinct visible cards by player and pitch. Choose
 a reaction filter or On-hit watch, then select a card for its reference
 image, rules and turn links. An on-hit warning may be conditional or

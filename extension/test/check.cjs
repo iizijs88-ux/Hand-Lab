@@ -567,3 +567,18 @@ console.log('PASS  Talishar fields, face-down and chain exclusions, armor wear, 
  assert(defend([dt],1,1).notes.some(x=>x.includes('Emergency')))
  console.log('PASS  Battleworn priority, Dead Threads protection and emergency blocks')
 }
+{
+ const ids=Object.keys(PrintedCards).filter(id=>id.startsWith('restless_')&&Cards.printed(id).sub.includes('Ally'))
+ assert.equal(ids.length,11)
+ for(const id of ids){
+   const b=board([id],[M.hero])
+   assert.match(Arsenal.pick(b).reason,/Leave arsenal open/)
+   assert.equal(Arsenal.pick({...b,hand:[id,'sink_below_red'],arsOptions:[id]},[],true).id,undefined)
+   const mixed=Arsenal.pick({...b,hand:[id,'sink_below_red']},[],true)
+   assert.equal(mixed.id,'sink_below_red')
+   assert(!mixed.others.includes(id))
+   assert.deepEqual(Arsenal.plan({left:[{id}]},b).keep,[id])
+ }
+ assert.equal(Arsenal.pick(board(['restless_bones_red'])).id,'restless_bones_red')
+ console.log('PASS  11 Restless allies held for discard in live and projected arsenal choices')
+}

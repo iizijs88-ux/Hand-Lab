@@ -1,6 +1,6 @@
 # Hand Lab privacy policy
 
-Applies to version 2.3.1 distributed from this repository.
+Applies to version 2.3.2 distributed from this repository.
 
 ## What happens during use
 
@@ -13,7 +13,7 @@ Saved fields can include game and deck identifiers, seat, hero names, times, res
 - Active positions and pending imports use extension session storage. Closing the game tab clears its temporary state. Pausing discards unfinished recordings.
 - Completed reviews and saved decks stay in the local browser profile. History keeps at most 60 matches and drops older entries when the history exceeds its byte budget. Decks have a separate size limit and remain until removed. The extension stores recording preferences locally.
 - This build has no developer analytics or remote match-analysis service. The maintainer receives no automatic copy of your games. Talishar and FaBrary handle normal site traffic under their own policies, including when you open imports.
-- Opening the card gallery requests printing images from `legendstory-production-s3-public.s3.amazonaws.com`. This reveals requested printing paths, IP address and normal request metadata to the image service. Images use a no-referrer policy. Leave the gallery closed to avoid these requests.
+- Opening the card gallery or expanding a suggested card image requests printing images from `legendstory-production-s3-public.s3.amazonaws.com`. This reveals requested printing paths, IP address and normal request metadata to the image service. Images use a no-referrer policy. Leave the gallery and suggestion images closed to avoid these requests.
 - JSON exports and files shared with others can disclose game details and deck IDs. Redact personal information before sending reports. Anyone with access to your browser profile or exported files may be able to read them.
 
 ## Controls

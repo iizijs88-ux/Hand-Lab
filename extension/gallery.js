@@ -56,7 +56,21 @@
    if(el.matches?.('details.gallery')&&el.open&&el.isConnected&&game)render(el.querySelector('.shelf'),collect(game))
  },true)
  document.addEventListener('error',e=>{
-   if(e.target.matches?.('.face img,.reader img')){const note=document.createElement('span');note.textContent='Image unavailable';e.target.replaceWith(note)}
+   if(e.target.matches?.('.face img,.reader img,.scan img')){const note=document.createElement('span');note.textContent='Image unavailable';e.target.replaceWith(note)}
  },true)
- globalThis.Gallery={panel,collect,render,inspect}
+ function reference(id,compare=false){
+   if(!id)return ''
+   const [path,text,type]=face(id),c=Cards.printed(id)
+   const stats=[type||c.role,c.price>=0?'Cost '+c.price:'',c.power>0?'Power '+c.power:'',c.def>=0?'Defense '+c.def:''].filter(Boolean)
+   const rules=(text||(!type?'Rules unavailable in this snapshot.':'No printed rules text.')).replace(/\{([prdh])\}/g,(_,k)=>' '+({p:'power',r:'resource',d:'defense',h:'life'})[k])
+   const html='<div class="effect"><small>'+esc(stats.join(' · '))+'</small><div>'+esc(rules)+'</div>'+
+     (path?'<details class="scan" data-card="'+esc(id)+'"><summary>Show card image</summary><div></div></details>':'')+'</div>'
+   return compare?'<details class="compareEffect"><summary>Compare · '+esc(label(id))+'</summary>'+html+'</details>':html
+ }
+ document.addEventListener('toggle',e=>{
+   const el=e.target
+   if(el.matches?.('details.scan')&&el.open&&!el.querySelector('div').childNodes.length)
+     el.querySelector('div').innerHTML=pic(el.dataset.card)
+ },true)
+ globalThis.Gallery={reference,panel,collect,render,inspect}
 })()

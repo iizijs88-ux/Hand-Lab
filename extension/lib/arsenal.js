@@ -32,7 +32,13 @@
    const offered=now&&Array.isArray(b.arsOptions)?b.arsOptions:null
    if(full>=limit&&!(offered?.length&&full===1&&b.gear.some(s=>s.id==='new_horizon'&&!s.broken)))return {reason:'Arsenal occupied. Keep the remaining cards in hand.'}
    const dict=new Map(facts.map(c=>[c.id,c]))
-   const choices=[...new Set(b.hand)].filter(id=>!offered||offered.includes(id)).map(id=>value(Cards.printed(id,dict),b)).filter(Boolean).sort((a,b)=>b.score-a.score)
+   // The general ally setup bonus does not apply to Restless Zombies.
+   const restless=id=>id.startsWith('restless_')&&Cards.printed(id).sub.includes('Ally')
+   const allowed=id=>!offered||offered.includes(id)
+   const hold=b.hand.some(id=>allowed(id)&&restless(id))
+   const choices=[...new Set(b.hand)].filter(id=>allowed(id)&&!restless(id)).map(id=>value(Cards.printed(id,dict),b)).filter(Boolean).sort((a,b)=>b.score-a.score)
+   if(hold&&!choices.length)return {reason:'Leave arsenal open. Keep Restless allies in hand for discard effects. Playing one from arsenal costs an action point and does not give it an immediate attack.'}
+   if(hold)choices[0].why+=' Keep the Restless ally available for a discard.'
    if(!choices.length)return {reason:offered&&!offered.length?'Talishar is offering no arsenal card.':'Keep in hand. No playable arsenal candidate was identified.'}
    return {...choices[0],others:choices.slice(1).map(c=>c.id)}
  }

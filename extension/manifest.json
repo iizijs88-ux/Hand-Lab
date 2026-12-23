@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Hand Lab \u2022 Talishar",
   "short_name": "Hand Lab",
-  "version": "2.3.1",
+  "version": "2.3.2",
   "minimum_chrome_version": "111",
   "description": "Local Talishar match reviews, deck overviews and practice coaching for any hero. Import your own FaBrary decks or Talishar favorites.",
   "icons": {
