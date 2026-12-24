@@ -125,11 +125,35 @@
    ward:['Phantasm answers and pressure','If phantasm is present, bring 6+ power non-Illusionist attack actions. Trim expensive plays that leave no follow-up.'],
    flex:['Flexible defense and reliable pitch','Keep your main plan intact until the opposing threats are clear.']
  }
+ // Estimates for scouting only. The deck and sideboard determine the actual plan.
+ const styles={
+   Aggro:['Trades life for damage and tries to win early.','They take hits to keep three or four cards and chain attacks.','Force a block with a disruptive on-hit before their next big turn. Block chain extenders first. Take small hits only if the hand you save can swing the race.'],
+   Midrange:['Switches between efficient defense and powerful attacks.','They block with two cards and still send a strong attack back.','Count their remaining cards. If they can still pitch and attack, threaten one more card with an on-hit. Save your strongest turn for when they have no arsenal.'],
+   Fatigue:['Wins by exhausting your useful threats while preserving their own deck.','They repeatedly block with most of their hand, then attack with a weapon. Check both deck counts.','Pitch key threats for later and use repeatable damage. Avoid spending four cards into easy blocks every turn. Build an arsenal and group threats when their armor runs low.'],
+   Control:['Limits your options until they can close the game safely.','They trade damage for effects that tax resources, freeze cards or break up your next turn.','Keep a spare blue against taxes. Lead with an action you can afford even after disruption. Block the hit that would switch off your best remaining play.'],
+   Tempo:['Uses immediate threats to make you defend instead of developing your own turn.','Their first hit threatens your hand, arsenal or ability to attack back.','Identify the hit that would ruin your reply. Cover it with the fewest cards you can and send a disruptive attack back before they rebuild.'],
+   Combo:['Sets up several effects for one explosive turn.','They accept damage while saving an arsenal, counters or other setup pieces.','Pressure them during setup. Time discard or arsenal disruption for the turn before the payoff. Keep resources for prevention if they can finish at instant speed.'],
+   Board:['Builds lasting threats that generate value turn after turn.','They invest cards in allies, auras or items and keep getting attacks from previous turns.','Remove a legal target early if it will cost more to answer later. Use go again to keep attacking. If you can threaten lethal, count their defenses before clearing the board.'],
+   Flexible:['The hero alone gives little evidence of a single plan.','Watch how many cards they keep, what they pitch and whether they invest in lasting threats.','Keep a reliable block and a cheap reply. After two turns, select the closest pattern above to see a more specific counter.']
+ }
+ const defaults={wide:'Aggro',big:'Midrange',weapon:'Midrange',hit:'Tempo',mixed:'Midrange',arcane:'Combo',ward:'Board',board:'Board',flex:'Flexible'}
+ function estimate(id,style){
+   const hero=id.split('_')[0]
+   if(['arakni','arakni_huntsman'].includes(id)||hero==='oldhim')return 'Fatigue'
+   if(['jarl','iyslander','riptide','nuu','verdance','pleiades'].includes(hero))return 'Control'
+   if(['aurora','briar','kayo','levia','oscilio'].includes(hero)||id==='bravo_star_of_the_show')return 'Aggro'
+   if(['enigma','puffin','teklovossen'].includes(hero)||id==='data_doll_mkii')return 'Board'
+   if(['ira','florian','frankie','rhinar'].includes(hero)||['dash','dash_inventor_extraordinaire'].includes(id))return 'Midrange'
+   if(['dorinthea','fang','lexi'].includes(hero))return 'Tempo'
+   if(hero==='boltyn'||['viserai','viserai_rune_blood'].includes(id)||id.startsWith('ser_boltyn'))return 'Combo'
+   return defaults[style]||'Flexible'
+ }
  function profile(raw){
    const id=Decks.asHero(raw)||Cards.slug(raw)
    const key=id.split('_')[0],jobs=PrintBook.hero[id]?.[0]?.split(',')||[]
    const exact=Object.hasOwn(PrintBook.hero,id)&&(profiles[id]||(!['azalea','arakni','viserai','kayo','bravo','victor'].includes(key)&&profiles[key]))
-   return {...(exact||jobs.map(j=>fallback[j]).find(Boolean)||neutral),id,level:exact?'Hero guide':jobs.some(j=>fallback[j])?'Class guide':'General guide'}
+   const guide=exact||jobs.map(j=>fallback[j]).find(Boolean)||neutral
+   return {...guide,id,archetype:estimate(id,guide.style),level:exact?'Hero guide':jobs.some(j=>fallback[j])?'Class guide':'General guide'}
  }
  const slot=c=>c.sub.match(/\b(Head|Arms|Chest|Legs)\b/i)?.[1]
  const arc=c=>GearRules.tags(c.key).some(t=>/Arcane Barrier|Spellvoid/.test(t))
@@ -178,7 +202,7 @@
      return {c,score,why,qty:x.numCopies}
    }).sort((a,b)=>b.score-a.score)
    for(const {c,score,why,qty} of options){
-     if(!score||c.key==='snapdragon_scalers'&&!hand.some(x=>x.kind==='AA'&&x.price>=0&&x.price<=1)||fmt&&Object.hasOwn(PrintBook.legal,c.key)&&!(PrintBook.legal[c.key]&fmt))continue
+     if(!score||c.key==='snapdragon_scalers'&&!hand.some(x=>x.kind==='AA'&&x.price>=0&&x.price<=1)||fmt&&!(PrintBook.legal[c.key]&fmt))continue
      const [cl,ta]=PrintBook.traits[c.key]||[]
      if(job&&cl&&cl!=='GENERIC'&&!cl.split(',').includes(job)||job&&ta&&!ta.split(',').includes(talent))continue
      const gear=c.kind==='E',zone=gear?slot(c):''
@@ -213,5 +237,23 @@
    if(p.id==='yorick_weaver_of_tales')return {...p,board:'Shared deck',trim:'Choose only changes allowed by this variant.',notes:[],picks:[],fmt}
    return {...p,board:plans[s][0],trim:plans[s][1],notes,picks,fmt}
  }
- globalThis.Matchup={profile,build}
+ // 24 Dec 2026. Match only exact hero faces. Never infer retirement from a name.
+ const bench=new Set(['briar','oldhim','chane','oscilio'])
+ const special=new Set(['brutus_summa_rudis','ruudi_gem_keeper','taipanis_dracai_of_judgement','the_librarian_magister_of_history','theryon_magister_of_justice'])
+ const preview=new Set('azalea_ace_of_spades azalea_lone_vigilante babaza babaza_bloodbeat_heartfather huxley huxley_racketeer min_genius min_half_genius min_half_mad min_mad mortimer_living_virus vyle vyle_catalyst_of_collapse zuul zuul_clubcaste a_01_first_cogwarden'.split(' '))
+ const additions={malice:2,malice_domina_of_the_dead:17,viserai_between_worlds:2,viserai_the_forsaken:17,baalghor_omen_of_the_end:6}
+ function status(id,format){
+   const f=Tuning.mask(format)
+   if(!f||!Object.hasOwn(PrintBook.hero,id))return 'Unverified'
+   if(preview.has(id))return 'Unreleased'
+   if(id==='viserai_usurper')return 'Reverse face'
+   if(special.has(id))return 'Special hero'
+   if(f===2&&bench.has(id))return 'Benched'
+   const flags=additions[id]??PrintBook.legal[id]
+   if(flags==null)return 'Unverified'
+   if(f===1&&flags===16)return 'Living Legend'
+   if((f===4||f===8)&&Object.hasOwn(additions,id))return 'Unverified'
+   return flags&f?'Legal':'Not eligible'
+ }
+ globalThis.Matchup={profile,build,styles,status}
 })()

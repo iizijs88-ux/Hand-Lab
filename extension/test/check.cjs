@@ -582,3 +582,30 @@ console.log('PASS  Talishar fields, face-down and chain exclusions, armor wear, 
  assert.equal(Arsenal.pick(board(['restless_bones_red'])).id,'restless_bones_red')
  console.log('PASS  11 Restless allies held for discard in live and projected arsenal choices')
 }
+for(const heroId of Object.keys(PrintBook.hero)){
+ const tips=Matchup.styles[Matchup.profile(heroId).archetype]
+ assert.ok(tips?.length===3 && tips.every(t=>t.length>20))
+}
+assert.equal(Matchup.profile('aurora').archetype,'Aggro')
+assert.equal(Matchup.profile('arakni_huntsman').archetype,'Fatigue')
+assert.equal(Matchup.profile('malice').archetype,'Board')
+console.log('PASS  Matchup style coverage and counters')
+for(const f of ['cc','sage','ll','blitz','commoner']){
+ const tally={}
+ for(const id of Object.keys(PrintBook.hero)){
+   const state=Matchup.status(id,f)
+   tally[state]=(tally[state]||0)+1
+ }
+ console.log(f,JSON.stringify(tally))
+}
+for(const id of ['briar','oldhim','chane','oscilio'])assert.equal(Matchup.status(id,'Silver Age'),'Benched')
+for(const id of ['oscilio_scion_of_the_third_age','malice','viserai_between_worlds'])assert.equal(Matchup.status(id,'sage'),'Legal')
+assert.equal(Matchup.status('malice_domina_of_the_dead','cc'),'Legal')
+assert.equal(Matchup.status('viserai_rune_blood','cc'),'Living Legend')
+assert.equal(Matchup.status('viserai_rune_blood','ll'),'Legal')
+assert.equal(Matchup.status('viserai_the_forsaken','cc'),'Legal')
+assert.equal(Matchup.status('viserai_usurper','cc'),'Reverse face')
+assert.equal(Matchup.status('unknown','cc'),'Unverified')
+assert.equal(Matchup.status('vyle','cc'),'Unreleased')
+assert.equal(PrintBook.legal.decimator_great_axe&3,0)
+assert.equal(PrintBook.legal.flying_kick_red&2,0)

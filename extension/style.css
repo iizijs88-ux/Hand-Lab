@@ -337,3 +337,9 @@ dialog.cardReader{width:min(980px,95vw)}
 .swapLine details>summary{display:list-item;cursor:pointer;font-size:13px;font-weight:600;color:#87dfcb;padding:8px 0}
 .swapLine details>summary:after{display:none}
 .scan img{width:100%;max-width:460px;display:block;margin:auto;border-radius:10px}
+.styleGuide{padding:14px;margin-top:12px;border:1px solid #406462;background:rgba(70,199,164,.06);border-radius:12px}
+.styleGuide label{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.styleGuide select{width:auto;min-width:132px}
+.styleGuide small{color:#acb9cc}
+#styleAdvice p{margin:9px 0 0;line-height:1.45}
+#styleAdvice b{color:#79e0be}

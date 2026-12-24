@@ -1,4 +1,4 @@
-# Hand Lab · 2.3.2
+# Hand Lab · 2.3.3
 
 A desktop Chrome and Edge extension for reviewing Flesh and Blood practice games on Talishar. Compare turns, inspect visible cards, import FaBrary decks and try matchup-specific sideboard ideas. New installs start with an empty deck library.
 
@@ -6,7 +6,7 @@ A desktop Chrome and Edge extension for reviewing Flesh and Blood practice games
 
 ## Install on Windows
 
-1. Download the attached **Hand-Lab-2.3.2.zip** from the v2.3.2 release if available. Verify the file as described below. Alternatively use **Code → Download ZIP** for the repository.
+1. Download the attached **Hand-Lab-2.3.3-Legality.zip** from the v2.3.3 release if available. Verify the file as described below. Alternatively use **Code → Download ZIP** for the repository.
 2. Extract into a permanent folder. The release has `manifest.json` at its root. The repository has it inside `extension`.
 3. Open `chrome://extensions` or `edge://extensions`. Turn on **Developer mode** and select **Load unpacked**.
 4. Choose the folder containing `manifest.json`. Check the requested site access before accepting. Keep that folder in place.
@@ -19,7 +19,7 @@ For updates, finish active games and export important reviews first. Keep the sa
 In PowerShell, from the download folder, run
 
 ```powershell
-Get-FileHash .\Hand-Lab-2.3.2.zip -Algorithm SHA256
+Get-FileHash .\Hand-Lab-2.3.3-Legality.zip -Algorithm SHA256
 ```
 
 Compare every digit with [SHA256SUMS.txt](SHA256SUMS.txt) and, ideally, a fingerprint obtained independently from the maintainer. Stop if they differ. GitHub's automatic source archives have different hashes. A match establishes file identity only. It cannot certify safe behavior or authenticate whoever supplied both files.
@@ -36,7 +36,7 @@ node tools/read-data.cjs pummel_red
 The first runs offline fixtures. The second prints a readable entry from the large generated data tables. Inspect scripts before running them. For a byte comparison with the official project ZIP, put the original release asset beside this README and run with Python 3.9+.
 
 ```sh
-python tools/verify.py Hand-Lab-2.3.2.zip
+python tools/verify.py Hand-Lab-2.3.3-Legality.zip
 ```
 
 | Start here | What to inspect |
@@ -51,3 +51,9 @@ python tools/verify.py Hand-Lab-2.3.2.zip
 The gallery can miss fast plays and older reactions. On-hit flags indicate possibilities. Coaching is heuristic and format data is a snapshot. Check current rules and legality yourself.
 
 [Version history](CHANGELOG.md) · [Report a security issue privately](SECURITY.md) · [Data sources and credits](THIRD_PARTY.md) · [Detailed guide](extension/README.txt)
+
+## Hero eligibility · 24 December 2026
+
+The matchup guide uses bundled format data. Select a preview format if none was detected. Show all heroes includes benched, retired, special and upcoming entries. A recorded opponent remains available in the original format. Preview changes do not edit game history. The Living Legend format is separate from retirement in Classic Constructed.
+
+This is an offline reference, with CC and Silver Age as the primary formats. Blitz and Commoner use older bundled flags, with incomplete coverage. Recheck the latest event rules, especially after a season change. No automatic updates or complete deck validation.

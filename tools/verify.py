@@ -8,7 +8,7 @@ import zipfile
 root = Path(__file__).resolve().parents[1]
 src = root / 'extension'
 version = json.loads((src / 'manifest.json').read_text(encoding='utf-8'))['version']
-name = f'Hand-Lab-{version}.zip'
+name = f'Hand-Lab-{version}-Legality.zip'
 if len(sys.argv) != 2:
     sys.exit('Usage: python tools/verify.py ' + name)
 asset = Path(sys.argv[1])

@@ -1,4 +1,4 @@
-HAND LAB 2.3.2
+HAND LAB 2.3.3
 Chrome and Edge on PC | Unofficial local Talishar companion
 
 Open START-HERE.html for the illustrated guide. No build step or external
@@ -11,7 +11,7 @@ INSTALLATION
 Extract the ZIP to its own permanent folder. Disable the previous Hand Lab
 extension to avoid two copies processing the same game. In chrome://extensions
 or edge://extensions enable Developer mode, select Load unpacked and select
-the folder that contains manifest.json. Confirm version 2.3.2. Approve access
+the folder that contains manifest.json. Confirm version 2.3.3. Approve access
 to Talishar and FaBrary, then refresh your open Talishar tabs.
 
 A separate unpacked folder normally has its own local storage. To preserve
@@ -104,6 +104,13 @@ other evaluated block risks lethal damage or projected end-step life loss.
   establish a mistake or an optimal play.
 
 MATCHUP GUIDE
+Hero eligibility snapshot · 24 December 2026. Choose Preview format if the
+game format is missing. Show all heroes reveals excluded versions. Recorded
+opponents stay accessible even when unavailable in current events. This
+offline snapshot cannot check future rulings or validate an entire deck.
+Likely style estimates a plan from the hero or class. Switch the dropdown to
+compare definitions, tells and disruption tips. This preview resets on hero
+change and leaves saved games and sideboard recommendations unchanged.
 Open My decks, select a deck and choose Matchup guide to practice against
 any listed hero. In the lobby, open Live coach after LIST appears. The
 guide uses the opposing hero revealed by Talishar. If hidden or unavailable,

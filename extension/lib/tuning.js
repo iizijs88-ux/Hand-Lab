@@ -1,7 +1,15 @@
 // Testable changes derived from this game's list and observations. A suggestion
 // is a comparison for the next game, never an automatic sideboard edit.
 ;(()=>{
- const mask=f=>({cc:1,classic:1,compcc:1,classicconstructed:1,competitiveclassicconstructed:1,sage:2,compsage:2,silverage:2,blitz:4,compblitz:4,commoner:8,ll:16,llcc:16,compllcc:16,livinglegend:16})[Cards.slug(f).replaceAll('_','')]||0
+ // December 7 format changes. Apply before building sideboard and review suggestions.
+ for(const [bit,remove,restore] of [
+   [1,'decimator_great_axe ripple_away_blue','bonds_of_ancestry_yellow bonds_of_ancestry_blue chart_the_high_seas_blue plume_of_evergrowth plunder_run_red plunder_run_yellow plunder_run_blue reaping_blade wrath_of_retribution_red'],
+   [2,'bittering_thorns_red bittering_thorns_yellow bittering_thorns_blue decimator_great_axe flying_kick_red flying_kick_yellow flying_kick_blue mask_of_many_faces run_through_yellow run_through_blue sirens_of_safe_harbor_yellow sirens_of_safe_harbor_blue','bonds_of_ancestry_blue electromagnetic_somersault_blue emeritus_scolding_yellow honing_hood nimby_blue plunder_run_yellow pulping_red pulping_yellow pulping_blue']
+ ]){
+   for(const id of remove.split(' '))PrintBook.legal[id]&=~bit
+   for(const id of restore.split(' '))PrintBook.legal[id]|=bit
+ }
+ const mask=f=>({cc:1,classic:1,compcc:1,classicconstructed:1,competitiveclassicconstructed:1,sage:2,compsage:2,competitivesilverage:2,compsilverage:2,silverage:2,blitz:4,compblitz:4,commoner:8,ll:16,llcc:16,compllcc:16,livinglegend:16})[Cards.slug(f).replaceAll('_','')]||0
  const slot=c=>c.sub?.match(/\b(Head|Chest|Arms|Legs)\b/i)?.[1]?.toLowerCase()
  const fmtName=id=>Cards.name(id,true)
  const quantity=(rows,test)=>rows.reduce((n,r)=>n+(test(Cards.printed(r.cardId))?r.numCopies:0),0)
